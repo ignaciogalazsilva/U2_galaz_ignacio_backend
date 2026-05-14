@@ -1,0 +1,67 @@
+{
+  "info": {
+    "name": "EVA2_APELLIDO - Fintech Solutions API v1",
+    "_postman_id": "f2a1c0de-eva2-sprint1-clientes-0001",
+    "description": "Colección Postman para la EVA Sumativa Nº 2 - Sprint 1: Gestión de Clientes (CRUD parcial) sobre Laravel + MySQL.\n\nIncluye los 3 endpoints requeridos y un caso de error 422 (email duplicado).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:8000/api/v1" }
+  ],
+  "item": [
+    {
+      "name": "GET - Listar clientes",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "url": { "raw": "{{base_url}}/clientes", "host": ["{{base_url}}"], "path": ["clientes"] }
+      },
+      "response": []
+    },
+    {
+      "name": "POST - Crear cliente (201 Created)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"rut\": \"19.123.456-7\",\n  \"nombre\": \"Camila\",\n  \"apellido\": \"Pérez\",\n  \"email\": \"camila.perez@fintech.cl\",\n  \"telefono\": \"+56912345678\"\n}"
+        },
+        "url": { "raw": "{{base_url}}/clientes", "host": ["{{base_url}}"], "path": ["clientes"] }
+      },
+      "response": []
+    },
+    {
+      "name": "GET - Consultar cliente por ID",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "url": { "raw": "{{base_url}}/clientes/1", "host": ["{{base_url}}"], "path": ["clientes", "1"] }
+      },
+      "response": []
+    },
+    {
+      "name": "POST - Validación 422 (email duplicado)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"rut\": \"20.999.888-1\",\n  \"nombre\": \"Otra\",\n  \"apellido\": \"Persona\",\n  \"email\": \"camila.perez@fintech.cl\",\n  \"telefono\": \"+56922334455\"\n}"
+        },
+        "url": { "raw": "{{base_url}}/clientes", "host": ["{{base_url}}"], "path": ["clientes"] }
+      },
+      "response": []
+    }
+  ]
+}
